@@ -1,0 +1,284 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-deep: #07120D;
+  --bg-mid: #0E1A14;
+  --gold: #D4AF37;
+  --gold-light: #E8C84A;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: auto; /* Lenis handles smooth scroll */
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: #fff;
+  overflow-x: hidden;
+  cursor: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Music player button size — 52px desktop / 38px mobile ── */
+.music-btn { width: 52px; height: 52px; }
+@media (max-width: 767px) {
+  .music-btn { width: 38px !important; height: 38px !important; }
+}
+
+/* ── Touch / Mobile overrides ── */
+@media (pointer: coarse) {
+  /* Restore system cursor — ALL inline cursor:none overridden */
+  * { cursor: auto !important; }
+  a, button, [role="button"] { cursor: pointer !important; }
+  /* Kill the golden cursor elements */
+  .cursor-dot, .cursor-ring { display: none !important; }
+  /* Remove blue tap flash everywhere */
+  * { -webkit-tap-highlight-color: transparent; }
+  /* Instant tap — no 300 ms delay */
+  a, button, [role="button"], article { touch-action: manipulation; }
+}
+
+/* ── Hero: mobile-first layout ── */
+:root { --hero-outer: 270vh; }
+
+@media (max-width: 767px) {
+  /* Section is exactly one screen tall — no scrolling needed inside the hero */
+  :root { --hero-outer: 100vh; }
+
+  /*
+   * Framer Motion drives opacity/transform via inline styles.
+   * !important overrides inline styles so we can show the content
+   * immediately on mobile without touching the JS scroll logic.
+   */
+  .hero-mobile-content {
+    opacity: 1 !important;
+    transform: translateY(0) translateX(0) !important;
+    filter: none !important;
+  }
+  /* Wrapper holds the CSS entrance animation */
+  .hero-mobile-wrap {
+    animation: heroFadeIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+  }
+  /* Vignette always on so text stays readable */
+  .hero-vignette { opacity: 0.78 !important; }
+  /* Badge lines always fully extended */
+  .hero-badge-line { transform: scaleX(1) !important; }
+  /* Scroll hint hidden — no scroll needed on mobile hero */
+  .hero-scroll-hint { display: none !important; }
+}
+
+@keyframes heroFadeIn {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Lenis ── */
+html.lenis {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* ── Custom Cursor ── */
+.cursor-dot {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: difference;
+  transition: width 0.3s, height 0.3s, background 0.3s, opacity 0.3s;
+  will-change: transform;
+}
+.cursor-ring {
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+  transition: width 0.5s cubic-bezier(0.25, 0.1, 0.25, 1),
+    height 0.5s cubic-bezier(0.25, 0.1, 0.25, 1),
+    border-color 0.3s;
+}
+body:has(a:hover) .cursor-dot,
+body:has(button:hover) .cursor-dot {
+  width: 20px;
+  height: 20px;
+  background: #48cae4;
+}
+body:has(a:hover) .cursor-ring,
+body:has(button:hover) .cursor-ring {
+  width: 72px;
+  height: 72px;
+  border-color: rgba(72, 202, 228, 0.35);
+}
+
+/* ── Solid panels — no glass/blur ── */
+.glass {
+  background: var(--bg-mid);
+  border: 1px solid rgba(212, 175, 55, 0.12);
+}
+.glass-dark {
+  background: var(--bg-deep);
+  border: 1px solid rgba(212, 175, 55, 0.08);
+}
+
+/* ── Rainbow text ── */
+.rainbow-text {
+  background: linear-gradient(
+    135deg,
+    #ff6b6b,
+    #ffb347,
+    #ffd93d,
+    #7ae582,
+    #48cae4,
+    #6c63ff,
+    #b5179e
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Gold text ── */
+.gold-text {
+  background: linear-gradient(135deg, #d4af37, #e8c84a, #d4af37);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Noise ── */
+.noise::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  opacity: 0.25;
+  mix-blend-mode: overlay;
+}
+
+/* ── Scroll progress ── */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    #ff6b6b,
+    #ffb347,
+    #ffd93d,
+    #7ae582,
+    #48cae4,
+    #6c63ff,
+    #b5179e
+  );
+  z-index: 1000;
+  transform-origin: left;
+}
+
+/* ── Magnetic button ── */
+.magnetic-wrap {
+  display: inline-block;
+  position: relative;
+}
+
+/* ── Section reveal base ── */
+.reveal-item {
+  will-change: transform, opacity;
+}
+
+/* ── Horizontal scroller ── */
+.h-scroll-track {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+}
+
+/* ── Stained-glass shard ── */
+.sg-shard {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+/* ── Shimmer line ── */
+@keyframes shimmer-line {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+.shimmer-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(212, 175, 55, 0.25) 50%,
+    transparent 100%
+  );
+  animation: shimmer-line 2.5s ease-in-out infinite;
+}
+
+/* ── Letter split ── */
+.char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* ── Thin gold line ── */
+.gold-line {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(212, 175, 55, 0.5),
+    transparent
+  );
+}
+
+/* ── Number counter ── */
+.counter {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #d4af37, #e8c84a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}

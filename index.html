@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mellow — Sacred Sanctuary of Light & Healing</title>
+<meta name="description" content="Enter a world where ancient forest wisdom meets luminous luxury. Mellow Spa — an immersive healing sanctuary.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+<style>
+:root {
+  --bg-deep: #07120D;
+  --bg-mid: #0E1A14;
+  --bg-surface: #122019;
+  --red: #FF6B6B;
+  --orange: #FFB347;
+  --yellow: #FFD93D;
+  --green: #7AE582;
+  --cyan: #48CAE4;
+  --indigo: #6C63FF;
+  --violet: #B5179E;
+  --gold: #D4AF37;
+  --gold-light: #E8C84A;
+  --text-primary: #FFFFFF;
+  --text-secondary: #E8F3EA;
+  --text-muted: rgba(232,243,234,0.55);
+  --glass: rgba(14,26,20,0.55);
+  --glass-border: rgba(212,175,55,0.15);
+  --glass-hover: rgba(14,26,20,0.75);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth;font-size:16px}
+
+body{
+  background-color:var(--bg-deep);
+  color:var(--text-primary);
+  font-family:'Inter',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ── CUSTOM CURSOR ── */
+.cursor{
+  position:fixed;width:12px;height:12px;
+  background:var(--gold);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:width .3s,height .3s,background .3s,opacity .3s;
+  mix-blend-mode:difference;
+}
+.cursor-ring{
+  position:fixed;width:40px;height:40px;
+  border:1px solid rgba(212,175,55,0.5);
+  border-radius:50%;pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:width .4s cubic-bezier(.25,.1,.25,1),
+              height .4s cubic-bezier(.25,.1,.25,1),
+              border-color .3s,opacity .3s;
+}
+.cursor.hover{width:24px;height:24px;background:var(--cyan)}
+.cursor-ring.hover{width:64px;height:64px;border-color:rgba(72,202,228,0.4)}
+
+/* ── CANVAS BACKGROUND ── */
+#forest-canvas{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  pointer-events:none;z-index:0;opacity:.9;
+}
+
+/* ── NOISE OVERLAY ── */
+.noise{
+  position:fixed;inset:0;z-index:1;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity:.3;mix-blend-mode:overlay;
+}
+
+/* ── SCROLL PROGRESS ── */
+.scroll-progress{
+  position:fixed;top:0;left:0;height:2px;
+  background:linear-gradient(90deg,var(--red),var(--orange),var(--yellow),var(--green),var(--cyan),var(--indigo),var(--violet));
+  z-index:1000;width:0%;transition:width .05s linear;
+}
+
+/* ── NAVIGATION ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  padding:24px 48px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background .5s,backdrop-filter .5s,padding .4s;
+}
+nav.scrolled{
+  background:rgba(7,18,13,0.85);
+  backdrop-filter:blur(24px) saturate(180%);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);
+  border-bottom:1px solid rgba(212,175,55,0.08);
+  padding:16px 48px;
+}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:28px;font-weight:300;letter-spacing:0.15em;
+  color:var(--text-primary);text-decoration:none;
+  display:flex;align-items:center;gap:12px;
+}
+.logo-mark{
+  width:32px;height:32px;
+  background:conic-gradient(from 0deg,var(--red),var(--orange),var(--yellow),var(--green),var(--cyan),var(--indigo),var(--violet),var(--red));
+  border-radius:50%;animation:spin 8s linear infinite;
+  flex-shrink:0;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.nav-links{display:flex;align-items:center;gap:36px}
+.nav-links a{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:13px;font-weight:400;letter-spacing:0.1em;
+  color:var(--text-muted);text-decoration:none;
+  text-transform:uppercase;transition:color .3s;
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:13px;font-weight:500;letter-spacing:0.08em;
+  padding:12px 28px;border:1px solid var(--gold);
+  background:transparent;color:var(--gold);
+  text-decoration:none;text-transform:uppercase;
+  transition:background .3s,color .3s;cursor:none;
+}
+.nav-cta:hover{background:var(--gold);color:var(--bg-deep)}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:none;background:none;border:none;padding:4px}
+.nav-hamburger span{display:block;width:24px;height:1px;background:var(--text-secondary);transition:.3s}
+
+/* ── SECTION BASE ── */
+section{position:relative;z-index:2;overflow:hidden}
+
+/* ── HERO ── */
+#hero{
+  min-height:100svh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:120px 24px 80px;
+}
+
+.hero-eyebrow{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:11px;font-weight:500;letter-spacing:0.3em;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:32px;opacity:0;
+  display:flex;align-items:center;gap:16px;
+}
+.hero-eyebrow::before,.hero-eyebrow::after{
+  content:'';flex:1;max-width:60px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold));
+}
+.hero-eyebrow::after{background:linear-gradient(90deg,var(--gold),transparent)}
+
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(64px,10vw,140px);
+  font-weight:300;line-height:.92;
+  letter-spacing:-0.02em;
+  margin-bottom:8px;opacity:0;
+}
+.hero-title .line{display:block;overflow:hidden}
+.hero-title .word{display:inline-block;transform:translateY(110%)}
+
+.hero-subtitle-word{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(48px,7vw,100px);
+  font-weight:300;font-style:italic;
+  line-height:1;letter-spacing:0.05em;
+  background:linear-gradient(135deg,var(--red),var(--orange),var(--yellow),var(--green),var(--cyan),var(--indigo),var(--violet));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;opacity:0;margin-bottom:40px;
+  display:block;
+}
+
+.hero-desc{
+  font-family:'Inter',sans-serif;font-size:17px;
+  font-weight:300;line-height:1.75;
+  color:var(--text-muted);max-width:520px;
+  margin:0 auto 60px;opacity:0;
+}
+
+.hero-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap;justify-content:center;opacity:0}
+
+.btn-primary{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:13px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;
+  padding:18px 44px;text-decoration:none;cursor:none;
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,var(--gold) 0%,var(--gold-light) 50%,var(--gold) 100%);
+  background-size:200% auto;
+  color:var(--bg-deep);transition:background-position .5s,box-shadow .3s;
+  box-shadow:0 0 40px rgba(212,175,55,0.25);
+}
+.btn-primary:hover{background-position:right center;box-shadow:0 0 60px rgba(212,175,55,0.45)}
+
+.btn-ghost{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:13px;font-weight:400;letter-spacing:0.12em;text-transform:uppercase;
+  padding:18px 44px;text-decoration:none;cursor:none;
+  border:1px solid rgba(232,243,234,0.2);color:var(--text-secondary);
+  transition:border-color .3s,color .3s;
+}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+.hero-scroll-hint{
+  position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:var(--text-muted);opacity:0;
+}
+.hero-scroll-hint span{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:10px;letter-spacing:0.2em;text-transform:uppercase;
+}
+.scroll-line{
+  width:1px;height:60px;
+  background:linear-gradient(to bottom,var(--gold),transparent);
+  animation:scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse{
+  0%,100%{transform:scaleY(1);opacity:1}
+  50%{transform:scaleY(.6);opacity:.4}
+}
+
+/* rainbow orbs behind hero text */
+.hero-orb{
+  position:absolute;border-radius:50%;
+  filter:blur(80px);pointer-events:none;opacity:.18;
+}
+.hero-orb-1{width:500px;height:500px;top:-100px;left:-150px;background:var(--indigo)}
+.hero-orb-2{width:400px;height:400px;top:20%;right:-100px;background:var(--violet)}
+.hero-orb-3{width:300px;height:300px;bottom:5%;left:10%;background:var(--green)}
+.hero-orb-4{width:350px;height:350px;bottom:10%;right:15%;background:var(--cyan)}
+
+/* ── STAINED GLASS DIVIDER ── */
+.glass-divider{
+  position:relative;height:120px;overflow:hidden;z-index:2;
+  pointer-events:none;
+}
+.glass-divider svg{width:100%;height:100%}
+
+/* ── SECTION HEADER ── */
+.section-header{text-align:center;margin-bottom:80px}
+.section-eyebrow{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:11px;font-weight:500;letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:20px;display:block;
+}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(40px,5vw,72px);font-weight:300;line-height:1.1;
+  letter-spacing:-0.01em;
+}
+.section-title em{font-style:italic;
+  background:linear-gradient(135deg,var(--green),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.section-subtitle{
+  font-size:16px;font-weight:300;line-height:1.75;
+  color:var(--text-muted);max-width:560px;margin:24px auto 0;
+}
+
+/* ── HEALING PATH ── */
+#healing-path{
+  padding:120px 0;
+  background:linear-gradient(180deg,var(--bg-deep) 0%,var(--bg-mid) 50%,var(--bg-deep) 100%);
+}
+.healing-path-container{max-width:1200px;margin:0 auto;padding:0 48px}
+.path-steps{
+  display:grid;grid-template-columns:1fr;gap:0;
+  position:relative;
+}
+.path-steps::before{
+  content:'';position:absolute;left:50%;top:0;bottom:0;
+  width:1px;background:linear-gradient(180deg,transparent,var(--gold) 10%,var(--gold) 90%,transparent);
+  transform:translateX(-50%);
+}
+.path-step{
+  display:grid;grid-template-columns:1fr 80px 1fr;
+  align-items:center;gap:0;padding:60px 0;
+}
+.path-step:nth-child(even) .step-content{grid-column:3;grid-row:1}
+.path-step:nth-child(even) .step-visual{grid-column:1;grid-row:1}
+.path-step:nth-child(even) .step-node{grid-column:2;grid-row:1}
+
+.step-node{
+  display:flex;align-items:center;justify-content:center;
+  grid-column:2;position:relative;z-index:2;
+}
+.step-number{
+  width:56px;height:56px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:300;
+  border:1px solid var(--gold);
+  background:var(--bg-deep);color:var(--gold);
+  position:relative;
+}
+.step-number::after{
+  content:'';position:absolute;inset:-6px;
+  border-radius:50%;border:1px solid rgba(212,175,55,0.2);
+  animation:ripple 3s ease-in-out infinite;
+}
+@keyframes ripple{
+  0%,100%{transform:scale(1);opacity:.5}
+  50%{transform:scale(1.2);opacity:0}
+}
+
+.step-content{padding:0 48px}
+.step-tag{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:10px;letter-spacing:0.25em;text-transform:uppercase;
+  margin-bottom:12px;display:block;
+}
+.step-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(28px,3vw,42px);font-weight:300;
+  line-height:1.2;margin-bottom:16px;
+}
+.step-desc{
+  font-size:15px;font-weight:300;line-height:1.8;
+  color:var(--text-muted);
+}
+.step-visual{
+  padding:0 48px;
+  display:flex;align-items:center;justify-content:center;
+}
+.step-icon-wrap{
+  width:120px;height:120px;border-radius:24px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:56px;position:relative;overflow:hidden;
+  backdrop-filter:blur(12px);
+}
+.step-icon-wrap::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.06),rgba(255,255,255,0.01));
+  border:1px solid rgba(255,255,255,0.08);border-radius:inherit;
+}
+
+/* colors per step */
+.step-1 .step-tag{color:var(--green)}
+.step-1 .step-icon-wrap{background:rgba(122,229,130,0.06);box-shadow:0 0 40px rgba(122,229,130,0.1)}
+.step-2 .step-tag{color:var(--cyan)}
+.step-2 .step-icon-wrap{background:rgba(72,202,228,0.06);box-shadow:0 0 40px rgba(72,202,228,0.1)}
+.step-3 .step-tag{color:var(--violet)}
+.step-3 .step-icon-wrap{background:rgba(181,23,158,0.06);box-shadow:0 0 40px rgba(181,23,158,0.1)}
+.step-4 .step-tag{color:var(--gold)}
+.step-4 .step-icon-wrap{background:rgba(212,175,55,0.06);box-shadow:0 0 40px rgba(212,175,55,0.1)}
+
+/* ── EXPERIENCES ── */
+#experiences{padding:140px 0;background:var(--bg-deep)}
+.experiences-grid{
+  max-width:1400px;margin:0 auto;padding:0 48px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:rgba(212,175,55,0.06);border:1px solid rgba(212,175,55,0.06);
+}
+.exp-card{
+  background:var(--bg-deep);padding:64px 48px;
+  position:relative;overflow:hidden;
+  transition:background .5s;cursor:none;
+}
+.exp-card::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 0%,var(--card-color,rgba(72,202,228,0.08)) 0%,transparent 70%);
+  opacity:0;transition:opacity .5s;
+}
+.exp-card:hover{background:var(--bg-surface)}
+.exp-card:hover::before{opacity:1}
+
+.exp-card-icon{font-size:40px;margin-bottom:32px;display:block}
+.exp-card-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:80px;font-weight:300;
+  color:rgba(255,255,255,0.03);
+  position:absolute;top:16px;right:24px;line-height:1;
+}
+.exp-card-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:30px;font-weight:300;line-height:1.3;
+  margin-bottom:16px;
+}
+.exp-card-desc{
+  font-size:14px;font-weight:300;line-height:1.8;
+  color:var(--text-muted);margin-bottom:32px;
+}
+.exp-card-link{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:12px;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--gold);text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:gap .3s;
+}
+.exp-card-link:hover{gap:16px}
+.exp-card-link::after{content:'→'}
+
+/* ── GALLERY ── */
+#gallery{padding:120px 0;background:var(--bg-mid)}
+.gallery-grid{
+  max-width:1400px;margin:0 auto;padding:0 48px;
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  grid-template-rows:repeat(2,280px);
+  gap:12px;
+}
+.gallery-item{
+  position:relative;overflow:hidden;cursor:none;
+}
+.gallery-item::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(7,18,13,0.2),rgba(7,18,13,0.6));
+  transition:background .5s;
+}
+.gallery-item:hover::after{background:rgba(7,18,13,0.1)}
+.gallery-item:hover .gallery-img{transform:scale(1.08)}
+.gallery-img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .8s cubic-bezier(.25,.1,.25,1);
+  display:block;
+}
+.gallery-img-placeholder{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:32px;
+}
+.gallery-item-1{grid-column:1/6;grid-row:1}
+.gallery-item-2{grid-column:6/9;grid-row:1}
+.gallery-item-3{grid-column:9/13;grid-row:1/3}
+.gallery-item-4{grid-column:1/4;grid-row:2}
+.gallery-item-5{grid-column:4/9;grid-row:2}
+
+.gallery-label{
+  position:absolute;bottom:20px;left:20px;z-index:2;
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;font-weight:300;font-style:italic;
+  color:rgba(255,255,255,0.8);
+}
+
+/* ── WHY MELLOW ── */
+#why-mellow{padding:140px 0;background:var(--bg-deep)}
+.why-inner{max-width:1200px;margin:0 auto;padding:0 48px}
+.why-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:80px;align-items:center;
+}
+.why-left{}
+.why-stats{
+  display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:60px;
+}
+.stat-item{}
+.stat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:60px;font-weight:300;line-height:1;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.stat-label{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:12px;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--text-muted);margin-top:8px;
+}
+.why-right{display:flex;flex-direction:column;gap:24px}
+.why-card{
+  padding:32px 36px;border-left:1px solid transparent;
+  background:var(--glass);backdrop-filter:blur(12px);
+  border:1px solid var(--glass-border);
+  transition:border-color .3s,background .3s;
+}
+.why-card:hover{
+  border-color:rgba(212,175,55,0.3);
+  background:rgba(14,26,20,0.8);
+}
+.why-card-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:400;margin-bottom:12px;
+  display:flex;align-items:center;gap:12px;
+}
+.why-card-icon{font-size:20px}
+.why-card-desc{
+  font-size:14px;font-weight:300;line-height:1.75;
+  color:var(--text-muted);
+}
+
+/* ── STORY ── */
+#story{
+  padding:160px 0;
+  background:linear-gradient(180deg,var(--bg-deep),var(--bg-mid));
+  position:relative;
+}
+.story-inner{max-width:900px;margin:0 auto;padding:0 48px;text-align:center}
+.story-quote{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(24px,3.5vw,48px);
+  font-weight:300;font-style:italic;
+  line-height:1.5;color:var(--text-secondary);
+  margin-bottom:48px;position:relative;
+}
+.story-quote::before{
+  content:'\201C';
+  font-size:160px;line-height:.6;
+  color:rgba(212,175,55,0.06);
+  font-family:'Cormorant Garamond',serif;
+  position:absolute;top:-20px;left:-40px;pointer-events:none;
+}
+.story-author{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:13px;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--gold);
+}
+.story-body{
+  max-width:680px;margin:80px auto 0;
+  font-size:17px;font-weight:300;line-height:1.9;
+  color:var(--text-muted);text-align:left;
+  columns:2;gap:48px;
+}
+
+/* ── TESTIMONIALS ── */
+#testimonials{padding:120px 0;background:var(--bg-deep)}
+.testimonials-inner{max-width:1200px;margin:0 auto;padding:0 48px}
+.testimonials-track{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+}
+.testimonial-card{
+  padding:48px 40px;
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  backdrop-filter:blur(12px);
+  position:relative;overflow:hidden;
+}
+.testimonial-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--card-accent,var(--cyan)) 0%,transparent 100%);
+}
+.testimonial-stars{
+  display:flex;gap:4px;margin-bottom:24px;
+}
+.testimonial-stars span{color:var(--gold);font-size:14px}
+.testimonial-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:300;font-style:italic;
+  line-height:1.65;color:var(--text-secondary);
+  margin-bottom:32px;
+}
+.testimonial-author{
+  display:flex;align-items:center;gap:16px;
+}
+.author-avatar{
+  width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--glass-border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;background:rgba(212,175,55,0.05);
+}
+.author-name{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:14px;font-weight:500;color:var(--text-primary);
+}
+.author-role{
+  font-size:12px;color:var(--text-muted);margin-top:2px;
+}
+
+/* ── MEMBERSHIP ── */
+#membership{
+  padding:140px 0;
+  background:linear-gradient(180deg,var(--bg-mid),var(--bg-deep));
+}
+.membership-inner{max-width:1200px;margin:0 auto;padding:0 48px}
+.membership-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(212,175,55,0.08)}
+.membership-card{
+  background:var(--bg-deep);padding:64px 44px;
+  position:relative;overflow:hidden;transition:background .4s;
+  cursor:none;
+}
+.membership-card.featured{
+  background:rgba(14,26,20,0.9);
+  border-top:2px solid var(--gold);
+}
+.membership-card.featured::before{
+  content:'Most Popular';
+  position:absolute;top:20px;right:20px;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:10px;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--bg-deep);background:var(--gold);
+  padding:4px 10px;
+}
+.membership-card:hover:not(.featured){background:var(--bg-surface)}
+
+.membership-tier{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:11px;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--text-muted);margin-bottom:20px;
+}
+.membership-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:36px;font-weight:300;margin-bottom:8px;
+}
+.membership-price{
+  display:flex;align-items:baseline;gap:4px;margin-bottom:8px;
+}
+.price-amount{
+  font-family:'Cormorant Garamond',serif;
+  font-size:56px;font-weight:300;line-height:1;
+  color:var(--gold);
+}
+.price-currency{font-size:24px;color:var(--gold);margin-top:8px}
+.price-period{font-size:14px;color:var(--text-muted)}
+.membership-divider{height:1px;background:rgba(212,175,55,0.1);margin:32px 0}
+.membership-features{list-style:none;display:flex;flex-direction:column;gap:14px;margin-bottom:48px}
+.membership-features li{
+  font-size:14px;font-weight:300;color:var(--text-muted);
+  display:flex;align-items:flex-start;gap:10px;
+}
+.membership-features li::before{
+  content:'◆';font-size:8px;color:var(--gold);margin-top:5px;flex-shrink:0;
+}
+.btn-membership{
+  width:100%;padding:16px;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:13px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;
+  border:1px solid var(--gold);background:transparent;color:var(--gold);
+  cursor:none;transition:background .3s,color .3s;
+}
+.membership-card.featured .btn-membership{
+  background:var(--gold);color:var(--bg-deep);
+}
+.membership-card.featured .btn-membership:hover{background:var(--gold-light)}
+.btn-membership:hover{background:var(--gold);color:var(--bg-deep)}
+
+/* ── BOOKING ── */
+#booking{padding:140px 0;background:var(--bg-deep)}
+.booking-inner{max-width:800px;margin:0 auto;padding:0 48px}
+.booking-form{
+  background:var(--glass);border:1px solid var(--glass-border);
+  backdrop-filter:blur(24px);padding:64px;
+  position:relative;overflow:hidden;
+}
+.booking-form::before{
+  content:'';position:absolute;top:-2px;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--red),var(--orange),var(--yellow),var(--green),var(--cyan),var(--indigo),var(--violet));
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}
+.form-group{display:flex;flex-direction:column;gap:8px}
+.form-group.full{grid-column:1/-1}
+.form-label{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:11px;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--text-muted);
+}
+.form-input,.form-select,.form-textarea{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(232,243,234,0.1);
+  color:var(--text-primary);
+  padding:14px 18px;font-family:'Inter',sans-serif;
+  font-size:14px;font-weight:300;outline:none;
+  transition:border-color .3s,background .3s;
+  width:100%;
+}
+.form-input:focus,.form-select:focus,.form-textarea:focus{
+  border-color:var(--gold);background:rgba(212,175,55,0.03);
+}
+.form-select{-webkit-appearance:none;appearance:none;cursor:none}
+.form-select option{background:var(--bg-deep)}
+.form-textarea{resize:vertical;min-height:120px}
+.form-submit{
+  width:100%;padding:20px;margin-top:16px;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:14px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light),var(--gold));
+  background-size:200% auto;
+  color:var(--bg-deep);border:none;cursor:none;
+  transition:background-position .5s,box-shadow .3s;
+  box-shadow:0 8px 32px rgba(212,175,55,0.2);
+}
+.form-submit:hover{
+  background-position:right center;
+  box-shadow:0 16px 48px rgba(212,175,55,0.35);
+}
+
+/* ── FINAL CTA ── */
+#final-cta{
+  padding:180px 24px;text-align:center;
+  background:linear-gradient(180deg,var(--bg-deep),var(--bg-mid) 50%,var(--bg-deep));
+  position:relative;overflow:hidden;
+}
+.cta-orb{
+  position:absolute;width:600px;height:600px;border-radius:50%;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  background:radial-gradient(ellipse,rgba(108,99,255,0.08) 0%,transparent 70%);
+  pointer-events:none;
+}
+.cta-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(48px,7vw,96px);font-weight:300;
+  line-height:1.05;letter-spacing:-0.02em;
+  margin-bottom:32px;position:relative;z-index:2;
+}
+.cta-sub{
+  font-size:17px;font-weight:300;color:var(--text-muted);
+  max-width:480px;margin:0 auto 56px;line-height:1.75;
+  position:relative;z-index:2;
+}
+.cta-actions{
+  display:flex;gap:20px;justify-content:center;flex-wrap:wrap;
+  position:relative;z-index:2;
+}
+.cta-note{
+  margin-top:40px;font-size:12px;color:var(--text-muted);
+  font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:0.05em;
+  position:relative;z-index:2;
+}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--bg-deep);border-top:1px solid rgba(212,175,55,0.08);
+  padding:80px 48px 40px;
+}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;
+  margin-bottom:60px;
+}
+.footer-brand .nav-logo{font-size:32px;margin-bottom:20px;display:inline-flex}
+.footer-tagline{
+  font-size:14px;font-weight:300;line-height:1.75;
+  color:var(--text-muted);max-width:260px;
+}
+.footer-col-title{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:11px;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:24px;
+}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:12px}
+.footer-links a{
+  font-size:14px;color:var(--text-muted);text-decoration:none;
+  transition:color .3s;
+}
+.footer-links a:hover{color:var(--text-primary)}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.05);padding-top:32px;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:16px;
+}
+.footer-copy{font-size:12px;color:var(--text-muted)}
+.footer-social{display:flex;gap:16px}
+.footer-social a{
+  width:36px;height:36px;border:1px solid rgba(212,175,55,0.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;color:var(--text-muted);text-decoration:none;
+  transition:border-color .3s,color .3s;
+}
+.footer-social a:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ── GRADIENT BORDERS / RAINBOW LINE ── */
+.rainbow-line{
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--red),var(--orange),var(--yellow),var(--green),var(--cyan),var(--indigo),var(--violet),transparent);
+  margin:0;opacity:0.4;
+}
+
+/* ── PARTICLES CANVAS OVERLAY ── */
+#particles-canvas{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  pointer-events:none;z-index:1;opacity:.6;
+}
+
+/* ── ANIMATIONS & TRANSITIONS ── */
+.fade-up{opacity:0;transform:translateY(40px)}
+.fade-in{opacity:0}
+.slide-left{opacity:0;transform:translateX(-40px)}
+.slide-right{opacity:0;transform:translateX(40px)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  nav{padding:20px 28px}
+  nav.scrolled{padding:14px 28px}
+  .nav-links{display:none}
+  .nav-hamburger{display:flex}
+  .experiences-grid{grid-template-columns:1fr 1fr}
+  .why-grid{grid-template-columns:1fr;gap:48px}
+  .why-stats{grid-template-columns:repeat(4,1fr);gap:24px}
+  .membership-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .gallery-grid{
+    grid-template-columns:repeat(2,1fr);
+    grid-template-rows:auto;
+  }
+  .gallery-item-1,.gallery-item-2,.gallery-item-3,.gallery-item-4,.gallery-item-5{
+    grid-column:auto;grid-row:auto;height:220px;
+  }
+  .path-steps::before{left:28px}
+  .path-step{grid-template-columns:56px 1fr;grid-template-rows:auto auto}
+  .step-node{grid-column:1;grid-row:1}
+  .step-content,.path-step:nth-child(even) .step-content{
+    grid-column:2;grid-row:1;padding:0 0 0 24px;
+  }
+  .step-visual,.path-step:nth-child(even) .step-visual{
+    grid-column:2;grid-row:2;padding:24px 0 0 24px;justify-content:flex-start;
+  }
+  .step-icon-wrap{width:80px;height:80px;font-size:36px}
+  .story-body{columns:1}
+  .testimonials-track{grid-template-columns:1fr}
+  .booking-form{padding:40px}
+  .form-row{grid-template-columns:1fr}
+}
+
+@media(max-width:640px){
+  nav{padding:16px 20px}
+  nav.scrolled{padding:12px 20px}
+  #hero{padding:100px 20px 60px}
+  .healing-path-container,.why-inner,.membership-inner,.booking-inner,.testimonials-inner,.experiences-grid,.gallery-grid{
+    padding:0 20px;max-width:100%;
+  }
+  .experiences-grid{grid-template-columns:1fr;border:none;gap:1px}
+  .why-stats{grid-template-columns:1fr 1fr}
+  .booking-form{padding:32px 24px}
+  footer{padding:60px 20px 32px}
+  .footer-top{grid-template-columns:1fr;gap:40px}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .hero-actions{gap:16px}
+  .btn-primary,.btn-ghost{padding:16px 28px}
+  .path-step{padding:40px 0}
+  .section-header{margin-bottom:56px}
+  #experiences,.experiences-grid{padding-left:20px;padding-right:20px}
+}
+
+/* ── MOBILE NAV MENU ── */
+.mobile-nav{
+  position:fixed;inset:0;z-index:490;
+  background:rgba(7,18,13,0.97);backdrop-filter:blur(32px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:32px;transform:translateX(100%);transition:transform .5s cubic-bezier(.77,0,.18,1);
+}
+.mobile-nav.open{transform:translateX(0)}
+.mobile-nav a{
+  font-family:'Cormorant Garamond',serif;
+  font-size:40px;font-weight:300;color:var(--text-secondary);
+  text-decoration:none;transition:color .3s;
+}
+.mobile-nav a:hover{color:var(--gold)}
+
+/* ── STAINED GLASS PANELS ── */
+.sg-panel{
+  position:absolute;border-radius:50%;
+  pointer-events:none;mix-blend-mode:screen;
+  animation:sgFloat 12s ease-in-out infinite;
+  opacity:0;
+}
+@keyframes sgFloat{
+  0%,100%{transform:translateY(0) rotate(0deg)}
+  33%{transform:translateY(-30px) rotate(5deg)}
+  66%{transform:translateY(20px) rotate(-3deg)}
+}
+
+/* ── SCROLL REVEAL CLASSES ── */
+[data-reveal]{opacity:0;transition:opacity .8s cubic-bezier(.25,.1,.25,1),transform .8s cubic-bezier(.25,.1,.25,1)}
+[data-reveal="up"]{transform:translateY(48px)}
+[data-reveal="left"]{transform:translateX(-48px)}
+[data-reveal="right"]{transform:translateX(48px)}
+[data-reveal="scale"]{transform:scale(.92)}
+[data-reveal].revealed{opacity:1;transform:none}
+
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- Scroll progress -->
+<div class="scroll-progress" id="scroll-progress"></div>
+
+<!-- Canvas layers -->
+<canvas id="forest-canvas"></canvas>
+<canvas id="particles-canvas"></canvas>
+<div class="noise"></div>
+
+<!-- Mobile nav -->
+<div class="mobile-nav" id="mobile-nav">
+  <a href="#healing-path">Journey</a>
+  <a href="#experiences">Experiences</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#story">Story</a>
+  <a href="#membership">Retreat</a>
+  <a href="#booking">Reserve</a>
+</div>
+
+<!-- Navigation -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="logo-mark"></div>
+    Mellow
+  </a>
+  <div class="nav-links">
+    <a href="#healing-path">Journey</a>
+    <a href="#experiences">Experiences</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#story">Story</a>
+    <a href="#membership">Retreat</a>
+  </div>
+  <a href="#booking" class="nav-cta">Reserve</a>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section id="hero">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+  <div class="hero-orb hero-orb-4"></div>
+
+  <div class="hero-eyebrow" id="hero-eyebrow">Sacred Healing Sanctuary</div>
+
+  <h1 class="hero-title" id="hero-title">
+    <span class="line"><span class="word">Step Into</span></span>
+    <span class="line"><span class="word">The Light</span></span>
+  </h1>
+
+  <span class="hero-subtitle-word" id="hero-subtitle">Mellow</span>
+
+  <p class="hero-desc" id="hero-desc">
+    An immersive sanctuary where ancient forest wisdom, prismatic light,
+    and luminous luxury converge to restore your most essential self.
+  </p>
+
+  <div class="hero-actions" id="hero-actions">
+    <a href="#booking" class="btn-primary">Begin Your Journey</a>
+    <a href="#experiences" class="btn-ghost">Explore Rituals</a>
+  </div>
+
+  <div class="hero-scroll-hint" id="hero-scroll-hint">
+    <span>Descend</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<div class="rainbow-line"></div>
+
+<!-- ═══════════════ HEALING PATH ═══════════════ -->
+<section id="healing-path">
+  <div class="healing-path-container">
+    <div class="section-header">
+      <span class="section-eyebrow" data-reveal="up">The Healing Path</span>
+      <h2 class="section-title" data-reveal="up">
+        A Journey Through<br><em>Sacred Chambers</em>
+      </h2>
+      <p class="section-subtitle" data-reveal="up">
+        Each passage carries you deeper into stillness —
+        through dappled light and ancient silence, towards your most luminous self.
+      </p>
+    </div>
+
+    <div class="path-steps">
+      <div class="path-step step-1" data-reveal="up">
+        <div class="step-node">
+          <div class="step-number">1</div>
+        </div>
+        <div class="step-content">
+          <span class="step-tag">Arrival & Release</span>
+          <h3 class="step-title">The Forest Threshold</h3>
+          <p class="step-desc">
+            You are welcomed by warm cedar mist and binaural forest frequencies.
+            A curated intake ritual dissolves the residue of the outer world before you enter.
+          </p>
+        </div>
+        <div class="step-visual">
+          <div class="step-icon-wrap">🌿</div>
+        </div>
+      </div>
+
+      <div class="path-step step-2" data-reveal="up">
+        <div class="step-node">
+          <div class="step-number">2</div>
+        </div>
+        <div class="step-content">
+          <span class="step-tag">Immersion & Cleanse</span>
+          <h3 class="step-title">The Chromatic Waters</h3>
+          <p class="step-desc">
+            Mineral-rich thermal pools are bathed in prismatic, colour-coded light frequencies.
+            Each wavelength calibrated to a specific healing intention.
+          </p>
+        </div>
+        <div class="step-visual">
+          <div class="step-icon-wrap">💧</div>
+        </div>
+      </div>
+
+      <div class="path-step step-3" data-reveal="up">
+        <div class="step-node">
+          <div class="step-number">3</div>
+        </div>
+        <div class="step-content">
+          <span class="step-tag">Restoration & Ritual</span>
+          <h3 class="step-title">The Luminous Chamber</h3>
+          <p class="step-desc">
+            Master therapists guide bespoke body rituals beneath cathedral glass
+            that refracts healing light directly onto the body's meridian pathways.
+          </p>
+        </div>
+        <div class="step-visual">
+          <div class="step-icon-wrap">✨</div>
+        </div>
+      </div>
+
+      <div class="path-step step-4" data-reveal="up">
+        <div class="step-node">
+          <div class="step-number">4</div>
+        </div>
+        <div class="step-content">
+          <span class="step-tag">Integration & Renewal</span>
+          <h3 class="step-title">The Golden Sanctuary</h3>
+          <p class="step-desc">
+            A ceremonial closing ritual, nourishing botanical teas,
+            and silent reflection in a canopy-suspended lounge
+            seal your transformation before re-emergence.
+          </p>
+        </div>
+        <div class="step-visual">
+          <div class="step-icon-wrap">🌅</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glass-divider">
+  <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="div1" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#FF6B6B" stop-opacity="0.3"/>
+        <stop offset="20%" stop-color="#FFD93D" stop-opacity="0.3"/>
+        <stop offset="40%" stop-color="#7AE582" stop-opacity="0.3"/>
+        <stop offset="60%" stop-color="#48CAE4" stop-opacity="0.3"/>
+        <stop offset="80%" stop-color="#6C63FF" stop-opacity="0.3"/>
+        <stop offset="100%" stop-color="#B5179E" stop-opacity="0.3"/>
+      </linearGradient>
+    </defs>
+    <path d="M0,60 C240,120 480,0 720,60 C960,120 1200,0 1440,60 L1440,120 L0,120 Z" fill="url(#div1)" opacity="0.4"/>
+    <path d="M0,80 C360,20 720,120 1080,40 C1260,0 1380,80 1440,80 L1440,120 L0,120 Z" fill="rgba(212,175,55,0.04)"/>
+  </svg>
+</div>
+
+<!-- ═══════════════ EXPERIENCES ═══════════════ -->
+<section id="experiences">
+  <div style="max-width:1400px;margin:0 auto;padding:0 48px;margin-bottom:80px;">
+    <div class="section-header">
+      <span class="section-eyebrow" data-reveal="up">Signature Experiences</span>
+      <h2 class="section-title" data-reveal="up">
+        Rituals of<br><em>Extraordinary Restoration</em>
+      </h2>
+      <p class="section-subtitle" data-reveal="up">
+        Each offering is a masterwork — designed in collaboration with
+        Ayurvedic physicians, light therapists, and master herbalists.
+      </p>
+    </div>
+  </div>
+
+  <div class="experiences-grid">
+    <div class="exp-card" style="--card-color:rgba(122,229,130,0.08)" data-reveal="up">
+      <span class="exp-card-num">01</span>
+      <span class="exp-card-icon">🌿</span>
+      <h3 class="exp-card-title">Forest Canopy<br>Deep Tissue</h3>
+      <p class="exp-card-desc">
+        Ancient Himalayan stone tools, infused with wild forest botanicals,
+        unwind years of held tension with slow ceremonial precision.
+      </p>
+      <a href="#booking" class="exp-card-link" style="color:var(--green)">Reserve Ritual</a>
+    </div>
+
+    <div class="exp-card" style="--card-color:rgba(72,202,228,0.08)" data-reveal="up">
+      <span class="exp-card-num">02</span>
+      <span class="exp-card-icon">💎</span>
+      <h3 class="exp-card-title">Prismatic Light<br>Facial</h3>
+      <p class="exp-card-desc">
+        Stained glass panels filter pure spectrum light onto the skin
+        while rare gemstone tools sculpt and restore radiance at cellular depth.
+      </p>
+      <a href="#booking" class="exp-card-link" style="color:var(--cyan)">Reserve Ritual</a>
+    </div>
+
+    <div class="exp-card" style="--card-color:rgba(181,23,158,0.08)" data-reveal="up">
+      <span class="exp-card-num">03</span>
+      <span class="exp-card-icon">🔮</span>
+      <h3 class="exp-card-title">Chakra Sound<br>Journey</h3>
+      <p class="exp-card-desc">
+        Himalayan singing bowls, tuned to exact frequencies,
+        are placed upon the body's energy centres — a 90-minute vibrational reset.
+      </p>
+      <a href="#booking" class="exp-card-link" style="color:var(--violet)">Reserve Ritual</a>
+    </div>
+
+    <div class="exp-card" style="--card-color:rgba(255,179,71,0.08)" data-reveal="up">
+      <span class="exp-card-num">04</span>
+      <span class="exp-card-icon">🌸</span>
+      <h3 class="exp-card-title">Sacred Bloom<br>Ceremony</h3>
+      <p class="exp-card-desc">
+        A full-body treatment with fresh wild flowers, cold-pressed flower oils,
+        and floral steam — awakening dormant senses with extraordinary gentleness.
+      </p>
+      <a href="#booking" class="exp-card-link" style="color:var(--orange)">Reserve Ritual</a>
+    </div>
+
+    <div class="exp-card" style="--card-color:rgba(108,99,255,0.08)" data-reveal="up">
+      <span class="exp-card-num">05</span>
+      <span class="exp-card-icon">🌊</span>
+      <h3 class="exp-card-title">Thermal Mineral<br>Flotation</h3>
+      <p class="exp-card-desc">
+        Body temperature salted waters in total darkness and silence.
+        An hour of absolute weightlessness that restructures the nervous system.
+      </p>
+      <a href="#booking" class="exp-card-link" style="color:var(--indigo)">Reserve Ritual</a>
+    </div>
+
+    <div class="exp-card" style="--card-color:rgba(212,175,55,0.08)" data-reveal="up">
+      <span class="exp-card-num">06</span>
+      <span class="exp-card-icon">☀️</span>
+      <h3 class="exp-card-title">Golden Abhyanga<br>Ceremony</h3>
+      <p class="exp-card-desc">
+        Four-handed Ayurvedic synchronised massage with warm 24-carat gold-infused
+        sesame oil — the ultimate treatment for deep systemic nourishment.
+      </p>
+      <a href="#booking" class="exp-card-link" style="color:var(--gold)">Reserve Ritual</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ GALLERY ═══════════════ -->
+<section id="gallery" style="padding:120px 0">
+  <div style="max-width:1400px;margin:0 auto 60px;padding:0 48px">
+    <div class="section-header">
+      <span class="section-eyebrow" data-reveal="up">The Sanctuary</span>
+      <h2 class="section-title" data-reveal="up">
+        Spaces That<br><em>Hold You Gently</em>
+      </h2>
+    </div>
+  </div>
+  <div class="gallery-grid" style="max-width:1400px;margin:0 auto;padding:0 48px">
+    <div class="gallery-item gallery-item-1" data-reveal="left">
+      <div class="gallery-img-placeholder" style="background:linear-gradient(135deg,rgba(122,229,130,0.12),rgba(72,202,228,0.08),rgba(7,18,13,0.9))">🌿</div>
+      <span class="gallery-label">The Forest Atrium</span>
+    </div>
+    <div class="gallery-item gallery-item-2" data-reveal="up">
+      <div class="gallery-img-placeholder" style="background:linear-gradient(135deg,rgba(108,99,255,0.15),rgba(181,23,158,0.08),rgba(7,18,13,0.9))">💧</div>
+      <span class="gallery-label">Chromatic Pools</span>
+    </div>
+    <div class="gallery-item gallery-item-3" data-reveal="right">
+      <div class="gallery-img-placeholder" style="background:linear-gradient(180deg,rgba(212,175,55,0.12),rgba(255,179,71,0.06),rgba(7,18,13,0.9))">✨</div>
+      <span class="gallery-label">The Glass Chamber</span>
+    </div>
+    <div class="gallery-item gallery-item-4" data-reveal="left">
+      <div class="gallery-img-placeholder" style="background:linear-gradient(135deg,rgba(181,23,158,0.12),rgba(108,99,255,0.08),rgba(7,18,13,0.9))">🔮</div>
+      <span class="gallery-label">Sound Sanctuary</span>
+    </div>
+    <div class="gallery-item gallery-item-5" data-reveal="up">
+      <div class="gallery-img-placeholder" style="background:linear-gradient(135deg,rgba(255,107,107,0.1),rgba(255,217,61,0.08),rgba(7,18,13,0.9))">🌸</div>
+      <span class="gallery-label">The Sacred Garden</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ WHY MELLOW ═══════════════ -->
+<section id="why-mellow">
+  <div class="why-inner">
+    <div class="why-grid">
+      <div class="why-left">
+        <span class="section-eyebrow" data-reveal="up">Why Mellow</span>
+        <h2 class="section-title" style="text-align:left" data-reveal="up">
+          Where Science<br>Meets the<br><em>Sacred</em>
+        </h2>
+        <p class="section-subtitle" style="text-align:left;margin-left:0;margin-top:24px" data-reveal="up">
+          Mellow is not a day spa. It is a living architectural ecosystem —
+          a place where every material, every frequency, every scent
+          has been chosen to accelerate your body's innate intelligence.
+        </p>
+        <div class="why-stats">
+          <div class="stat-item" data-reveal="up">
+            <div class="stat-num">12+</div>
+            <div class="stat-label">Years of Research</div>
+          </div>
+          <div class="stat-item" data-reveal="up">
+            <div class="stat-num">40K</div>
+            <div class="stat-label">Souls Restored</div>
+          </div>
+          <div class="stat-item" data-reveal="up">
+            <div class="stat-num">98%</div>
+            <div class="stat-label">Return Rate</div>
+          </div>
+          <div class="stat-item" data-reveal="up">
+            <div class="stat-num">6</div>
+            <div class="stat-label">Global Awards</div>
+          </div>
+        </div>
+      </div>
+      <div class="why-right">
+        <div class="why-card" data-reveal="right">
+          <div class="why-card-title">
+            <span class="why-card-icon">🧬</span>
+            Bioresonance Design
+          </div>
+          <p class="why-card-desc">
+            Our spaces are built around the science of bioarchitecture —
+            where geometry, material, and light frequency affect cellular biology directly.
+          </p>
+        </div>
+        <div class="why-card" data-reveal="right">
+          <div class="why-card-title">
+            <span class="why-card-icon">🌈</span>
+            Chromotherapy Protocol
+          </div>
+          <p class="why-card-desc">
+            Each treatment room channels specific wavelengths of visible light —
+            a therapeutic method validated by 30 years of peer-reviewed research.
+          </p>
+        </div>
+        <div class="why-card" data-reveal="right">
+          <div class="why-card-title">
+            <span class="why-card-icon">🌱</span>
+            Wildcrafted Pharmacopoeia
+          </div>
+          <p class="why-card-desc">
+            Every botanical in our formulations is hand-harvested by our own team,
+            cold-pressed on-site, and tested to nanogram purity.
+          </p>
+        </div>
+        <div class="why-card" data-reveal="right">
+          <div class="why-card-title">
+            <span class="why-card-icon">🤍</span>
+            Master Practitioners Only
+          </div>
+          <p class="why-card-desc">
+            Every therapist holds dual qualifications in Western clinical therapy
+            and at least one recognised Eastern healing tradition.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rainbow-line"></div>
+
+<!-- ═══════════════ STORY ═══════════════ -->
+<section id="story">
+  <div class="story-inner">
+    <div class="section-eyebrow" style="text-align:center;display:block;margin-bottom:48px" data-reveal="up">
+      The Sanctuary Story
+    </div>
+    <blockquote class="story-quote" data-reveal="scale">
+      "I didn't want to build another spa. I wanted to build a place
+      that reminds people of something they have forgotten —
+      that their body is the most extraordinary technology in existence."
+    </blockquote>
+    <p class="story-author" data-reveal="up">— Founder, Mellow Sanctuary</p>
+
+    <div class="story-body" data-reveal="up">
+      <p>
+        Mellow was born from a decade of obsessive study — of Ayurvedic ashrams
+        in Kerala, of Japanese forest bathing research, of chromotherapy clinics
+        in Vienna, of the architecture of medieval stained glass and its documented
+        effect on the human nervous system.
+      </p>
+      <p style="margin-top:1.5em">
+        We don't believe in generic wellness. We believe in deep,
+        scientifically grounded, aesthetically extraordinary transformation.
+        Every square centimetre of Mellow was designed with the same
+        uncompromising attention that Aman gives to its resorts —
+        because your nervous system deserves nothing less.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TESTIMONIALS ═══════════════ -->
+<section id="testimonials">
+  <div class="testimonials-inner">
+    <div class="section-header">
+      <span class="section-eyebrow" data-reveal="up">Guest Voices</span>
+      <h2 class="section-title" data-reveal="up">
+        Words From<br><em>Those Who've Returned</em>
+      </h2>
+    </div>
+    <div class="testimonials-track">
+      <div class="testimonial-card" style="--card-accent:var(--green)" data-reveal="up">
+        <div class="testimonial-stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="testimonial-text">
+          "I came for a weekend and stayed three weeks.
+          Mellow doesn't just relax you — it restructures you.
+          I left as a different person."
+        </p>
+        <div class="testimonial-author">
+          <div class="author-avatar">🌿</div>
+          <div>
+            <div class="author-name">Serena M.</div>
+            <div class="author-role">Creative Director, London</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card" style="--card-accent:var(--cyan)" data-reveal="up">
+        <div class="testimonial-stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="testimonial-text">
+          "The Prismatic Light Facial changed my understanding of what
+          skin care can be. Three months later, my dermatologist
+          cannot explain what happened to my skin."
+        </p>
+        <div class="testimonial-author">
+          <div class="author-avatar">💎</div>
+          <div>
+            <div class="author-name">Dr. Amara K.</div>
+            <div class="author-role">Consultant, New York</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card" style="--card-accent:var(--violet)" data-reveal="up">
+        <div class="testimonial-stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="testimonial-text">
+          "There is no word for what Mellow is. The closest I can get is sacred.
+          Every Aman and Six Senses I've visited in 20 years of travel —
+          Mellow surpasses them all."
+        </p>
+        <div class="testimonial-author">
+          <div class="author-avatar">✨</div>
+          <div>
+            <div class="author-name">James R.</div>
+            <div class="author-role">Travel Writer, Singapore</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ MEMBERSHIP ═══════════════ -->
+<section id="membership">
+  <div class="membership-inner">
+    <div class="section-header">
+      <span class="section-eyebrow" data-reveal="up">Membership & Retreats</span>
+      <h2 class="section-title" data-reveal="up">
+        Choose Your<br><em>Path of Return</em>
+      </h2>
+      <p class="section-subtitle" data-reveal="up">
+        Membership is not a subscription. It is a sacred commitment
+        to your own renewal — met with absolute dedication from our team.
+      </p>
+    </div>
+    <div class="membership-grid">
+      <div class="membership-card" data-reveal="up">
+        <p class="membership-tier">Seeker</p>
+        <h3 class="membership-name">The Forest Path</h3>
+        <div class="membership-price">
+          <span class="price-currency">£</span>
+          <span class="price-amount">380</span>
+          <span class="price-period">/month</span>
+        </div>
+        <div class="membership-divider"></div>
+        <ul class="membership-features">
+          <li>4 signature treatments per month</li>
+          <li>Unlimited thermal pool access</li>
+          <li>Monthly wellness consultation</li>
+          <li>Member-only seasonal rituals</li>
+          <li>15% retreat booking discount</li>
+        </ul>
+        <button class="btn-membership">Begin Seeking</button>
+      </div>
+
+      <div class="membership-card featured" data-reveal="scale">
+        <p class="membership-tier">Sanctuary</p>
+        <h3 class="membership-name">The Sacred Chamber</h3>
+        <div class="membership-price">
+          <span class="price-currency">£</span>
+          <span class="price-amount">890</span>
+          <span class="price-period">/month</span>
+        </div>
+        <div class="membership-divider"></div>
+        <ul class="membership-features">
+          <li>Unlimited signature treatments</li>
+          <li>Dedicated personal therapist</li>
+          <li>Bespoke wellness programme</li>
+          <li>Priority new ritual access</li>
+          <li>One 3-night annual retreat</li>
+          <li>Complimentary guest passes (2)</li>
+          <li>Quarterly health assessment</li>
+        </ul>
+        <button class="btn-membership">Enter the Sanctuary</button>
+      </div>
+
+      <div class="membership-card" data-reveal="up">
+        <p class="membership-tier">Luminary</p>
+        <h3 class="membership-name">The Golden Light</h3>
+        <div class="membership-price">
+          <span class="price-currency">£</span>
+          <span class="price-amount">2,400</span>
+          <span class="price-period">/month</span>
+        </div>
+        <div class="membership-divider"></div>
+        <ul class="membership-features">
+          <li>Exclusive private suite access</li>
+          <li>Personal wellness concierge 24/7</li>
+          <li>Two annual retreat experiences</li>
+          <li>Bespoke botanical formulations</li>
+          <li>Global sanctuary access (8 partners)</li>
+          <li>Private event & space hire</li>
+          <li>Gifting for 4 guests per quarter</li>
+        </ul>
+        <button class="btn-membership">Ascend to Luminary</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ BOOKING ═══════════════ -->
+<section id="booking">
+  <div class="booking-inner">
+    <div class="section-header">
+      <span class="section-eyebrow" data-reveal="up">Reserve Your Experience</span>
+      <h2 class="section-title" data-reveal="up">
+        Your Healing<br><em>Begins Here</em>
+      </h2>
+      <p class="section-subtitle" data-reveal="up">
+        Each visit is personally curated. Our team will contact you within
+        4 hours to design your bespoke healing journey.
+      </p>
+    </div>
+
+    <div class="booking-form" data-reveal="up">
+      <form onsubmit="handleBooking(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="fname">First Name</label>
+            <input class="form-input" id="fname" type="text" placeholder="Serena" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="lname">Last Name</label>
+            <input class="form-input" id="lname" type="text" placeholder="Montgomery" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="email">Email</label>
+            <input class="form-input" id="email" type="email" placeholder="serena@example.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="phone">Phone</label>
+            <input class="form-input" id="phone" type="tel" placeholder="+44 7000 000 000">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="date">Preferred Date</label>
+            <input class="form-input" id="date" type="date" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="experience">Ritual of Interest</label>
+            <select class="form-select" id="experience">
+              <option value="">Select a Ritual</option>
+              <option>Forest Canopy Deep Tissue</option>
+              <option>Prismatic Light Facial</option>
+              <option>Chakra Sound Journey</option>
+              <option>Sacred Bloom Ceremony</option>
+              <option>Thermal Mineral Flotation</option>
+              <option>Golden Abhyanga Ceremony</option>
+              <option>Full Healing Day Journey</option>
+              <option>Weekend Retreat Programme</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group full">
+            <label class="form-label" for="intention">Your Healing Intention</label>
+            <textarea class="form-textarea" id="intention" placeholder="Share anything about what you're seeking to restore, release, or discover. This helps us personalise your journey..."></textarea>
+          </div>
+        </div>
+        <button class="form-submit" type="submit">Initiate My Journey</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FINAL CTA ═══════════════ -->
+<section id="final-cta">
+  <div class="cta-orb"></div>
+
+  <!-- stained glass panels -->
+  <div class="sg-panel" id="sg1" style="width:300px;height:300px;top:10%;left:5%;background:radial-gradient(ellipse,rgba(122,229,130,0.12),transparent 70%);filter:blur(40px)"></div>
+  <div class="sg-panel" id="sg2" style="width:400px;height:400px;top:20%;right:5%;background:radial-gradient(ellipse,rgba(108,99,255,0.1),transparent 70%);filter:blur(50px);animation-delay:-4s"></div>
+  <div class="sg-panel" id="sg3" style="width:250px;height:250px;bottom:20%;left:15%;background:radial-gradient(ellipse,rgba(255,107,107,0.1),transparent 70%);filter:blur(40px);animation-delay:-8s"></div>
+
+  <h2 class="cta-title" data-reveal="scale">
+    The Forest<br>Awaits You
+  </h2>
+  <p class="cta-sub" data-reveal="up">
+    Every journey into Mellow begins with a single, quiet decision:
+    to choose yourself completely.
+  </p>
+  <div class="cta-actions">
+    <a href="#booking" class="btn-primary">Begin Your Journey</a>
+    <a href="#healing-path" class="btn-ghost">Explore the Path</a>
+  </div>
+  <p class="cta-note" data-reveal="up">
+    Private consultations available · Gifts & corporate wellness programmes upon enquiry
+  </p>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">
+          <div class="logo-mark"></div>
+          Mellow
+        </a>
+        <p class="footer-tagline">
+          A sacred sanctuary where ancient healing wisdom, chromotherapy,
+          and luminous luxury converge to restore your most essential self.
+        </p>
+      </div>
+      <div>
+        <p class="footer-col-title">Sanctuary</p>
+        <ul class="footer-links">
+          <li><a href="#healing-path">The Healing Path</a></li>
+          <li><a href="#experiences">Signature Rituals</a></li>
+          <li><a href="#gallery">The Spaces</a></li>
+          <li><a href="#story">Our Story</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Reserve</p>
+        <ul class="footer-links">
+          <li><a href="#membership">Membership</a></li>
+          <li><a href="#booking">Day Visits</a></li>
+          <li><a href="#booking">Retreats</a></li>
+          <li><a href="#booking">Gifting</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Connect</p>
+        <ul class="footer-links">
+          <li><a href="#">Journal</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Mellow Sanctuary. All rights reserved. Crafted with reverence.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram">◈</a>
+        <a href="#" aria-label="Pinterest">◇</a>
+        <a href="#" aria-label="LinkedIn">○</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════ SCRIPTS ═══════════════ -->
+<script>
+// ── GSAP Init ──
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+
+// ── CURSOR ──
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY;
+  cursor.style.left=mx+'px'; cursor.style.top=my+'px';
+});
+(function animRing(){
+  rx+=(mx-rx)*.12; ry+=(my-ry)*.12;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+})();
+
+document.querySelectorAll('a,button,.exp-card,.testimonial-card,.membership-card,.gallery-item,.why-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.classList.add('hover');ring.classList.add('hover')});
+  el.addEventListener('mouseleave',()=>{cursor.classList.remove('hover');ring.classList.remove('hover')});
+});
+
+// ── SCROLL PROGRESS ──
+window.addEventListener('scroll',()=>{
+  const p=(window.scrollY/(document.body.scrollHeight-window.innerHeight))*100;
+  document.getElementById('scroll-progress').style.width=p+'%';
+},{passive:true});
+
+// ── NAVBAR SCROLL ──
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{
+  navbar.classList.toggle('scrolled',window.scrollY>60);
+},{passive:true});
+
+// ── HAMBURGER ──
+const hamburger=document.getElementById('hamburger');
+const mobileNav=document.getElementById('mobile-nav');
+hamburger.addEventListener('click',()=>{
+  mobileNav.classList.toggle('open');
+});
+mobileNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mobileNav.classList.remove('open')));
+
+// ── FOREST CANVAS ──
+(function(){
+  const canvas=document.getElementById('forest-canvas');
+  const ctx=canvas.getContext('2d');
+  let W,H;
+
+  function resize(){
+    W=canvas.width=window.innerWidth;
+    H=canvas.height=window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize',resize);
+
+  // Stained glass shards
+  const shards=[];
+  const colors=['rgba(255,107,107,','rgba(255,179,71,','rgba(255,217,61,','rgba(122,229,130,','rgba(72,202,228,','rgba(108,99,255,','rgba(181,23,158,','rgba(212,175,55,'];
+
+  for(let i=0;i<18;i++){
+    shards.push({
+      x:Math.random()*1.2-.1,
+      y:Math.random()*1.2-.1,
+      r:80+Math.random()*200,
+      color:colors[Math.floor(Math.random()*colors.length)],
+      opacity:0.04+Math.random()*0.08,
+      vx:(Math.random()-.5)*.0003,
+      vy:(Math.random()-.5)*.0003,
+      phase:Math.random()*Math.PI*2,
+      speed:.0005+Math.random()*.001
+    });
+  }
+
+  // Fog particles
+  const fog=[];
+  for(let i=0;i<6;i++){
+    fog.push({
+      x:Math.random(),y:.3+Math.random()*.7,
+      w:300+Math.random()*600,h:100+Math.random()*200,
+      opacity:.03+Math.random()*.05,
+      speed:.00005+Math.random()*.0001,
+      phase:Math.random()*Math.PI*2
+    });
+  }
+
+  let t=0;
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+
+    // Dark forest base gradient
+    const bg=ctx.createLinearGradient(0,0,0,H);
+    bg.addColorStop(0,'rgba(7,18,13,0)');
+    bg.addColorStop(1,'rgba(14,26,20,0)');
+    ctx.fillStyle=bg;
+    ctx.fillRect(0,0,W,H);
+
+    // Floating stained-glass orbs
+    shards.forEach(s=>{
+      const ox=Math.sin(t*s.speed+s.phase)*0.05;
+      const oy=Math.cos(t*s.speed*1.3+s.phase)*0.04;
+      const x=(s.x+ox)*W;
+      const y=(s.y+oy)*H;
+      const pulse=0.8+Math.sin(t*s.speed*2+s.phase)*0.2;
+
+      const g=ctx.createRadialGradient(x,y,0,x,y,s.r*pulse);
+      g.addColorStop(0,s.color+(s.opacity*1.5)+')');
+      g.addColorStop(.5,s.color+s.opacity+')');
+      g.addColorStop(1,s.color+'0)');
+
+      ctx.beginPath();
+      ctx.arc(x,y,s.r*pulse,0,Math.PI*2);
+      ctx.fillStyle=g;
+      ctx.fill();
+    });
+
+    // Fog layers
+    fog.forEach(f=>{
+      const ox=Math.sin(t*f.speed+f.phase)*0.1;
+      const x=(f.x+ox)*W;
+      const y=f.y*H;
+      const g=ctx.createRadialGradient(x,y,0,x,y,f.w/2);
+      g.addColorStop(0,`rgba(122,229,130,${f.opacity})`);
+      g.addColorStop(.5,`rgba(72,202,228,${f.opacity*.5})`);
+      g.addColorStop(1,'rgba(7,18,13,0)');
+      ctx.beginPath();
+      ctx.ellipse(x,y,f.w/2,f.h/2,0,0,Math.PI*2);
+      ctx.fillStyle=g;
+      ctx.fill();
+    });
+
+    // Scan lines / light rays
+    ctx.save();
+    for(let i=0;i<4;i++){
+      const rx=(.15+i*.22)*W;
+      const angle=-.3+Math.sin(t*.0003+i)*.1;
+      const g=ctx.createLinearGradient(
+        rx,0,rx+Math.tan(angle)*H*2,H*2
+      );
+      g.addColorStop(0,'rgba(212,175,55,0)');
+      g.addColorStop(.3,`rgba(212,175,55,${.015+i*.005})`);
+      g.addColorStop(.7,`rgba(212,175,55,${.01+i*.003})`);
+      g.addColorStop(1,'rgba(212,175,55,0)');
+      ctx.save();
+      ctx.transform(1,Math.tan(angle),0,1,0,0);
+      ctx.fillStyle=g;
+      ctx.fillRect(rx-30,0,60,H*3);
+      ctx.restore();
+    }
+    ctx.restore();
+
+    t++;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ── PARTICLES ──
+(function(){
+  const canvas=document.getElementById('particles-canvas');
+  const ctx=canvas.getContext('2d');
+  let W,H;
+  function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+  resize();window.addEventListener('resize',resize);
+
+  const colors=['#FF6B6B','#FFB347','#FFD93D','#7AE582','#48CAE4','#6C63FF','#B5179E','#D4AF37'];
+  const particles=[];
+
+  for(let i=0;i<60;i++){
+    particles.push({
+      x:Math.random()*100,
+      y:Math.random()*100,
+      size:.5+Math.random()*1.5,
+      color:colors[Math.floor(Math.random()*colors.length)],
+      vy:-.005-.015*Math.random(),
+      vx:(Math.random()-.5)*.005,
+      opacity:.3+Math.random()*.5,
+      life:Math.random(),
+      pulse:Math.random()*Math.PI*2
+    });
+  }
+
+  let t=0;
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    particles.forEach(p=>{
+      p.life+=.001; p.y+=p.vy; p.x+=p.vx;
+      p.pulse+=.02;
+      if(p.y<-2){p.y=102;p.x=Math.random()*100;p.life=0}
+      const pct=1-Math.min(p.life,1);
+      const size=p.size*(1+Math.sin(p.pulse)*.3);
+      const op=p.opacity*pct*(0.8+Math.sin(p.pulse)*.2);
+      ctx.beginPath();
+      ctx.arc(p.x/100*W,p.y/100*H,size,0,Math.PI*2);
+      ctx.fillStyle=p.color;
+      ctx.globalAlpha=op;
+      ctx.fill();
+    });
+    ctx.globalAlpha=1;
+    t++;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ── HERO ANIMATIONS ──
+window.addEventListener('load',()=>{
+  const tl=gsap.timeline({delay:.2});
+
+  tl.to('#hero-eyebrow',{opacity:1,y:0,duration:.8,ease:'power3.out'})
+    .to('.hero-title .word',{y:0,duration:1,stagger:.15,ease:'power4.out'},'-=.4')
+    .to('#hero-title',{opacity:1,duration:.01},'-=1')
+    .to('#hero-subtitle',{opacity:1,y:0,duration:.8,ease:'power3.out'},'-=.3')
+    .to('#hero-desc',{opacity:1,y:0,duration:.8,ease:'power3.out'},'-=.5')
+    .to('#hero-actions',{opacity:1,y:0,duration:.8,ease:'power3.out'},'-=.5')
+    .to('#hero-scroll-hint',{opacity:1,duration:.6},'-=.2');
+
+  // Parallax orbs
+  gsap.to('.hero-orb-1',{y:-60,scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:1.5}});
+  gsap.to('.hero-orb-2',{y:-40,scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:1.2}});
+  gsap.to('.hero-orb-3',{y:-80,scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:2}});
+});
+
+// ── SCROLL REVEAL ──
+const revealEls=document.querySelectorAll('[data-reveal]');
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('revealed');
+      observer.unobserve(e.target);
+    }
+  });
+},{threshold:.15,rootMargin:'0px 0px -60px 0px'});
+revealEls.forEach(el=>observer.observe(el));
+
+// GSAP scroll animations
+gsap.utils.toArray('.path-step').forEach((step,i)=>{
+  gsap.from(step,{
+    opacity:0,x:i%2===0?-60:60,duration:1,ease:'power3.out',
+    scrollTrigger:{trigger:step,start:'top 80%',end:'top 40%',scrub:false,toggleActions:'play none none reverse'}
+  });
+});
+
+gsap.utils.toArray('.exp-card').forEach((card,i)=>{
+  gsap.from(card,{
+    opacity:0,y:50,duration:.8,delay:i*.1,ease:'power3.out',
+    scrollTrigger:{trigger:card,start:'top 85%',toggleActions:'play none none reverse'}
+  });
+});
+
+gsap.utils.toArray('.why-card').forEach((card,i)=>{
+  gsap.from(card,{
+    opacity:0,x:60,duration:.8,delay:i*.1,ease:'power3.out',
+    scrollTrigger:{trigger:card,start:'top 85%',toggleActions:'play none none reverse'}
+  });
+});
+
+// Stats counter
+gsap.utils.toArray('.stat-num').forEach(el=>{
+  const raw=el.textContent.replace(/[^0-9.]/g,'');
+  const suffix=el.textContent.replace(/[0-9.,]/g,'');
+  const num=parseFloat(raw);
+  if(!isNaN(num)){
+    ScrollTrigger.create({
+      trigger:el,start:'top 85%',
+      onEnter:()=>{
+        gsap.from({val:0},{val:num,duration:2,ease:'power2.out',
+          onUpdate:function(){el.textContent=Math.round(this.targets()[0].val).toLocaleString()+suffix}
+        });
+      },once:true
+    });
+  }
+});
+
+// Gallery parallax
+gsap.utils.toArray('.gallery-item').forEach((item,i)=>{
+  gsap.to(item,{
+    y:i%2===0?-30:30,ease:'none',
+    scrollTrigger:{trigger:'#gallery',start:'top bottom',end:'bottom top',scrub:1+i*.2}
+  });
+});
+
+// Stained glass panels CTA
+['sg1','sg2','sg3'].forEach((id,i)=>{
+  const el=document.getElementById(id);
+  if(el) gsap.to(el,{opacity:1,duration:2,delay:i*.5,ease:'power2.inOut',
+    scrollTrigger:{trigger:'#final-cta',start:'top 80%'}
+  });
+});
+
+// ── BOOKING FORM ──
+function handleBooking(e){
+  e.preventDefault();
+  const btn=e.target.querySelector('.form-submit');
+  btn.textContent='Your Journey Awaits...';
+  btn.style.background='linear-gradient(135deg,var(--green),var(--cyan))';
+  btn.style.color='var(--bg-deep)';
+  setTimeout(()=>{
+    btn.textContent='Initiate My Journey';
+    btn.style.background='';btn.style.color='';
+    e.target.reset();
+  },3500);
+}
+
+// ── SMOOTH SCROLL ──
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const target=document.querySelector(a.getAttribute('href'));
+    if(target){
+      e.preventDefault();
+      gsap.to(window,{scrollTo:{y:target,offsetY:0},duration:1.2,ease:'power3.inOut'});
+      mobileNav.classList.remove('open');
+    }
+  });
+});
+</script>
+</body>
+</html>
