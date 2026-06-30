@@ -6,11 +6,13 @@ import MobileNav from "@/components/MobileNav";
 import Hero from "@/components/Hero";
 import HealingPath from "@/components/HealingPath";
 import Experiences from "@/components/Experiences";
+import WhyMellow from "@/components/WhyMellow";
 import PanoramicSection from "@/components/PanoramicSection";
-import FAQ from "@/components/FAQ";
 import Reviews from "@/components/Reviews";
+import FAQ from "@/components/FAQ";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
 
 /* Fog divider — tall strip overlapping both sections, soft fade top & bottom */
 function FogDivider() {
@@ -81,15 +83,18 @@ export default function Home() {
             muted
             loop
             playsInline
+            aria-hidden="true"
             style={{ height: 380, width: "auto", display: "block", objectFit: "contain" }}
           />
         </div>
 
         <Experiences />
+        <WhyMellow />
         <PanoramicSection />
-        <FAQ />
         <Reviews />
+        <FAQ />
       </main>
+      <WhatsAppFloat />
       <Footer />
     </SmoothScroll>
   );

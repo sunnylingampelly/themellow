@@ -5,44 +5,44 @@ import { VIEWPORT, fadeUp, staggerContainer } from "@/lib/animations";
 
 const faqs: { question: string; answer: string }[] = [
   {
-    question: "What should I expect on my first visit?",
+    question: "Where is Mellow Spa located in Hyderabad?",
     answer:
-      "Your first visit begins with a private wellness consultation — a calm, unhurried conversation with one of our practitioners to understand your body's current state, stress patterns, and intention for the session. You will then be guided through our arrival ritual: a warm herbal foot soak, a breathwork induction, and a brief tour of your treatment suite. We ask that you arrive with nothing expected — only openness. Your therapist will craft the session around you in real time.",
+      "Mellow Spa is located in Jubilee Hills, Hyderabad — one of the city's most prestigious neighbourhoods, easily accessible from Banjara Hills, HITEC City, Madhapur, and Gachibowli. We are approximately 10 minutes from the Financial District. Complimentary valet parking is available at our main entrance. Our team can provide detailed directions upon booking via WhatsApp or phone.",
   },
   {
-    question: "How early should I arrive before my treatment?",
+    question: "What types of massages does Mellow Spa offer in Hyderabad?",
     answer:
-      "We invite you to arrive at least 30 minutes before your scheduled treatment. This allows time for our arrival ritual, which is considered an integral part of your healing journey — not a formality. For first-time guests and half-day or full-day experiences, we recommend arriving 45 to 60 minutes early. Arriving hurried disrupts the nervous system's ability to fully receive the work.",
+      "Mellow Spa offers six signature treatments: Aromatherapy Massage (60 min, ₹2,500), Balinese Flow Massage (90 min, ₹3,500), Deep Tissue Massage (90 min, ₹3,500), Swedish Body Massage (75 min, ₹2,700), Thai Balance Massage (90 min, ₹3,500), and our Couple Spa Ritual (90 min, ₹3,100 per person). All sessions are customised by dual-certified master practitioners using premium organic oils.",
+  },
+  {
+    question: "How do I book an appointment at Mellow Spa?",
+    answer:
+      "You can book your appointment at Mellow Spa by calling us on +91 99999 99999, messaging us on WhatsApp (quickest response), or filling out our online booking form on this page. We recommend booking 24–48 hours in advance to secure your preferred time and therapist. Walk-in bookings are subject to availability.",
+  },
+  {
+    question: "What should I expect on my first visit to Mellow Spa?",
+    answer:
+      "Your first visit begins with a private wellness consultation — an unhurried conversation with your practitioner to understand your body's state, tension areas, and healing intention. You are then guided through our arrival ritual: a warm herbal foot soak and breathwork induction, before entering your private treatment suite. We invite you to arrive 30 minutes early to fully settle before your session begins.",
   },
   {
     question: "Can I customise my treatment?",
     answer:
-      "Every treatment at Mellow is, by nature, customised. Our practitioners are trained to read your body's signals in the room and adapt pressure, rhythm, botanical selection, and intention accordingly. You are also welcome to speak with us in advance — our team will happily co-design a bespoke ritual that addresses your specific needs, whether physical, emotional, or energetic. There are no rigid menus here.",
+      "Every treatment at Mellow is, by nature, customised. Our practitioners adapt pressure, rhythm, botanical selection, and technique in real time based on your body's response. You are also welcome to speak with us before your visit — our team will co-design a bespoke ritual that addresses your specific needs, whether physical recovery, stress relief, or deep relaxation.",
+  },
+  {
+    question: "Do you offer couple spa packages in Hyderabad?",
+    answer:
+      "Yes. Our Couple Spa Ritual takes place in a private double suite in Jubilee Hills. Both guests receive synchronised treatments side by side, followed by an aromatic bath ritual and a private relaxation lounge session. It is one of our most beloved experiences — ideal for anniversaries, birthdays, or simply time together. Priced at ₹3,100 per person. Book via WhatsApp or call us to customise the experience.",
   },
   {
     question: "What is your cancellation policy?",
     answer:
-      "We ask for a minimum of 24 hours' notice for individual bookings and 48 hours for half-day or full-day experiences. Cancellations made within this window will incur a 50% charge of the treatment value, as your appointment time is held exclusively for you and cannot be filled at short notice. We understand that life is unpredictable — if something urgent arises, please contact us directly and we will do our best to accommodate a reschedule.",
+      "We ask for a minimum of 24 hours' notice for individual bookings and 48 hours for couple or group experiences. Cancellations made within this window incur a 50% charge of the treatment value, as your suite is held exclusively for you. We understand life is unpredictable — if something urgent arises, please contact us directly and we will do our best to reschedule.",
   },
   {
-    question: "Do you offer gift cards or packages?",
+    question: "Is parking available at Mellow Spa Jubilee Hills?",
     answer:
-      "Yes. Our gift cards are presented in hand-pressed paper envelopes and can be loaded with any value or tied to a specific experience. We also offer curated packages — The Restoration Weekend, The Sacred Couple's Ritual, and The Annual Membership — each designed to deepen the practice over time rather than offer a single encounter. Packages include priority booking, complimentary seasonal add-ons, and access to our members-only evening events.",
-  },
-  {
-    question: "Is there an age restriction for treatments?",
-    answer:
-      "Our treatments are designed for guests aged 18 and above. For guests between 16 and 17, we offer a curated selection of lighter, non-therapeutic bodywork treatments with written parental or guardian consent. We do not offer treatments for children under 16. We take this approach to ensure that every guest has the emotional readiness and body awareness to fully engage with and benefit from the work.",
-  },
-  {
-    question: "What should I wear during my treatment?",
-    answer:
-      "You will be provided with a robe, slippers, and disposable underwear upon arrival. During most treatments, guests are unclothed beneath a warm linen drape — only the area being worked on is ever uncovered, and modesty is maintained at all times. For Thai Balance and movement-based sessions, we recommend loose, breathable clothing, which can also be provided on request. Your comfort and sovereignty over your own body are paramount.",
-  },
-  {
-    question: "Do you have parking or valet service?",
-    answer:
-      "Complimentary valet parking is available at our main entrance and operates throughout our opening hours. We also have a private underground car park for guests booking half-day and full-day experiences. For those arriving by taxi or private car, our concierge team can coordinate arrivals and departures discreetly. We are also located a short walk from the nearest metro station — our team can provide detailed directions upon booking.",
+      "Complimentary valet parking is available at our main entrance on Road No. 36, Jubilee Hills, throughout our operating hours. For guests arriving by cab or auto, our concierge team can coordinate arrivals. We are also accessible via the metro — our team provides detailed directions upon booking confirmation.",
   },
 ];
 
@@ -56,6 +56,7 @@ export default function FAQ() {
       id="faq"
       className="py-28"
       style={{ background: "var(--bg-deep)" }}
+      aria-label="Frequently Asked Questions about Mellow Spa Hyderabad"
     >
       <div className="max-w-[860px] mx-auto px-6 md:px-12">
 
@@ -131,6 +132,9 @@ export default function FAQ() {
                 {/* Question button */}
                 <button
                   onClick={() => toggle(i)}
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-answer-${i}`}
+                  id={`faq-question-${i}`}
                   style={{
                     all: "unset",
                     display: "flex",
@@ -138,7 +142,7 @@ export default function FAQ() {
                     justifyContent: "space-between",
                     width: "100%",
                     padding: "24px 0",
-                    cursor: "none",
+                    cursor: "pointer",
                     gap: 24,
                   }}
                 >
@@ -177,6 +181,9 @@ export default function FAQ() {
                   {isOpen && (
                     <motion.div
                       key="answer"
+                      id={`faq-answer-${i}`}
+                      role="region"
+                      aria-labelledby={`faq-question-${i}`}
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}

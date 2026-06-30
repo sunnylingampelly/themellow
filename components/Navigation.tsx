@@ -18,7 +18,7 @@ export default function Navigation() {
 
   return (
     <>
-      <motion.nav className="fixed top-0 left-0 right-0 z-[500] flex items-center justify-between px-5 py-4 md:px-10 md:py-5">
+      <motion.nav className="fixed top-0 left-0 right-0 z-[500] flex items-center justify-between px-5 py-4 md:px-10 md:py-5" aria-label="Main navigation">
         {/* Solid dark bg — no blur */}
         <motion.div
           className="absolute inset-0"
@@ -43,7 +43,7 @@ export default function Navigation() {
         </Link>
 
         {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-9 relative z-10">
+        <div className="hidden md:flex items-center gap-9 relative z-10" role="list">
           {links.map((l) => (
             <motion.a key={l.label} href={l.href}
               className="text-white/55 no-underline text-[12px] tracking-[0.1em] uppercase transition-colors hover:text-[#D4AF37]"

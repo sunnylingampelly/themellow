@@ -4,10 +4,10 @@ import { useState } from "react";
 import { VIEWPORT } from "@/lib/animations";
 
 const highlights = [
-  { label: "Personalised healing rituals crafted for you" },
-  { label: "Master practitioners — dual East & West certified" },
-  { label: "Ancient chromotherapy & bioresonance spaces" },
-  { label: "Fully private sanctuaries, no shared treatments" },
+  { label: "Private suites — no shared treatment rooms, ever" },
+  { label: "Dual-certified master practitioners — East & West" },
+  { label: "Premium organic oils, cold-pressed & purity-tested" },
+  { label: "Hyderabad's top-rated luxury spa since 2018" },
 ];
 
 export default function HealingPath() {
@@ -146,7 +146,7 @@ export default function HealingPath() {
             viewport={VIEWPORT}
             transition={{ delay: 0.1 }}
           >
-            Welcome to Mellow
+            Welcome to Mellow · Jubilee Hills, Hyderabad
           </motion.span>
 
           {/* Heading */}
@@ -163,7 +163,7 @@ export default function HealingPath() {
             viewport={VIEWPORT}
             transition={{ delay: 0.18 }}
           >
-            Your Journey to<br />
+            Hyderabad&apos;s Premier<br />
             <em
               className="not-italic"
               style={{
@@ -173,7 +173,7 @@ export default function HealingPath() {
                 backgroundClip: "text",
               }}
             >
-              Deep Restoration
+              Luxury Spa
             </em>
           </motion.h2>
 
@@ -193,9 +193,9 @@ export default function HealingPath() {
             viewport={VIEWPORT}
             transition={{ delay: 0.26 }}
           >
-            Step through our sanctuary doors and surrender to a world apart. Our
-            master practitioners weave ancient ritual with chromotherapy science
-            to unlock your body's most radiant, restored self.
+            Step into Mellow&apos;s sanctuary in Jubilee Hills and surrender to a world apart.
+            Our dual-certified master practitioners weave aromatherapy, deep tissue, and
+            ancient healing rituals to unlock your body&apos;s most restored, radiant self.
           </motion.p>
 
           {/* Highlights */}

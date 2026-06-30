@@ -1,20 +1,20 @@
 "use client";
-import { motion, useScroll, useTransform, useInView } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 import { VIEWPORT, slideLeft, slideRight, fadeUp, staggerContainer } from "@/lib/animations";
 
 const stats = [
-  { num: 12, suffix: "+", label: "Years of Research" },
-  { num: 40, suffix: "K", label: "Souls Restored" },
+  { num: 7, suffix: "+", label: "Years in Hyderabad" },
+  { num: 40, suffix: "K+", label: "Guests Served" },
   { num: 98, suffix: "%", label: "Return Rate" },
-  { num: 6, suffix: "", label: "Global Awards" },
+  { num: 320, suffix: "+", label: "Google Reviews" },
 ];
 
 const features = [
-  { icon: "🧬", title: "Bioresonance Design", desc: "Our spaces are built around the science of bioarchitecture — where geometry, material, and light frequency affect cellular biology directly.", color: "#7AE582" },
-  { icon: "🌈", title: "Chromotherapy Protocol", desc: "Each treatment room channels specific wavelengths of visible light — a therapeutic method validated by 30 years of peer-reviewed research.", color: "#48CAE4" },
-  { icon: "🌱", title: "Wildcrafted Pharmacopoeia", desc: "Every botanical is hand-harvested by our own team, cold-pressed on-site, and tested to nanogram purity.", color: "#FFB347" },
-  { icon: "🤍", title: "Master Practitioners Only", desc: "Every therapist holds dual qualifications in Western clinical therapy and at least one recognised Eastern healing tradition.", color: "#D4AF37" },
+  { icon: "◈", title: "100% Private Suites", desc: "Every treatment at Mellow Jubilee Hills takes place in a fully private suite — no shared rooms, no shared corridors, no compromise on your sanctuary.", color: "#7AE582" },
+  { icon: "◇", title: "Dual-Certified Therapists", desc: "Every practitioner holds recognised certifications in both Western clinical massage therapy and a traditional Eastern healing discipline.", color: "#48CAE4" },
+  { icon: "○", title: "Premium Organic Oils", desc: "We use only cold-pressed, purity-tested botanical oils — sourced from sustainable farms and blended fresh for each guest's unique constitution.", color: "#FFB347" },
+  { icon: "✦", title: "Hyderabad's Highest Rated", desc: "Consistently rated 4.9★ on Google with 320+ reviews — recognised as Jubilee Hills' finest luxury spa and wellness destination since 2018.", color: "#D4AF37" },
 ];
 
 function Counter({ num, suffix }: { num: number; suffix: string }) {
@@ -57,7 +57,7 @@ export default function WhyMellow() {
               style={{ fontFamily: "var(--font-jakarta)" }}
               variants={fadeUp}
             >
-              Why Mellow
+              Why Choose Mellow Spa · Hyderabad
             </motion.span>
             <motion.h2
               variants={fadeUp}
@@ -69,7 +69,7 @@ export default function WhyMellow() {
                 marginBottom: 24,
               }}
             >
-              Where Science Meets the{" "}
+              The Best Spa in{" "}
               <em
                 className="not-italic"
                 style={{
@@ -79,7 +79,7 @@ export default function WhyMellow() {
                   backgroundClip: "text",
                 }}
               >
-                Sacred
+                Jubilee Hills
               </em>
             </motion.h2>
             <motion.p
@@ -87,9 +87,9 @@ export default function WhyMellow() {
               className="text-white/40 text-[16px] font-light leading-[1.85]"
               style={{ fontFamily: "var(--font-inter)" }}
             >
-              Mellow is not a day spa. It is a living architectural ecosystem —
-              a place where every material, every frequency, every scent has been
-              chosen to accelerate your body's innate intelligence.
+              Mellow is not just a spa — it is Hyderabad&apos;s most trusted luxury wellness
+              sanctuary. Every suite, every oil, every practitioner has been chosen to
+              give you the deepest possible restoration.
             </motion.p>
 
             {/* Stats */}

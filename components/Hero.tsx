@@ -247,11 +247,31 @@ export default function Hero() {
               Mellow
             </span>
 
-            <p className="text-white/78 text-[13px] md:text-[16px] max-w-[440px] leading-[1.8] mb-8 md:mb-12 font-light"
+            <p className="text-white/78 text-[13px] md:text-[16px] max-w-[440px] leading-[1.8] mb-6 md:mb-8 font-light"
               style={{ fontFamily: "var(--font-inter)", textShadow: "0 1px 16px rgba(0,0,0,0.65)" }}>
-              An immersive sanctuary where ancient forest wisdom, prismatic light,
-              and luminous luxury converge to restore your most essential self.
+              Jubilee Hills&apos; finest luxury spa — where ancient healing wisdom, aromatherapy,
+              and luminous care converge to restore your most essential self.
             </p>
+
+            {/* Trust indicators */}
+            <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 mb-7 md:mb-10">
+              {[
+                { icon: "★", value: "4.9", label: "Google Rating" },
+                { icon: "✦", value: "320+", label: "Happy Guests" },
+                { icon: "◈", value: "7+", label: "Years of Excellence" },
+                { icon: "◇", value: "100%", label: "Certified Therapists" },
+              ].map((t) => (
+                <div key={t.label} className="flex items-center gap-1.5">
+                  <span style={{ color: "#D4AF37", fontSize: 10 }}>{t.icon}</span>
+                  <span style={{ fontFamily: "var(--font-jakarta)", fontSize: 11, fontWeight: 600, color: "rgba(255,255,255,0.9)", textShadow: "0 1px 8px rgba(0,0,0,0.7)" }}>
+                    {t.value}
+                  </span>
+                  <span style={{ fontFamily: "var(--font-inter)", fontSize: 10, color: "rgba(255,255,255,0.45)", textShadow: "0 1px 8px rgba(0,0,0,0.7)" }}>
+                    {t.label}
+                  </span>
+                </div>
+              ))}
+            </div>
 
             <div className="flex items-center gap-3 md:gap-5 flex-wrap justify-center">
               <motion.a href="#booking"

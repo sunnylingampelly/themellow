@@ -5,34 +5,34 @@ import { VIEWPORT } from "@/lib/animations";
 
 const services = [
   {
-    n: "01", title: "Aroma Therapy",
-    desc: "Pure essential oils drawn from ancient botanical lineages, diffused and applied to open every sensory pathway to deep calm.",
+    n: "01", title: "Aromatherapy Massage",
+    desc: "Pure essential oils from ancient botanical lineages applied to open every sensory pathway. Our signature aromatherapy massage in Jubilee Hills, Hyderabad is the perfect antidote to stress and fatigue.",
     duration: "60 min", price: "₹2,500", color: "#7AE582", tag: "Aroma",
   },
   {
     n: "02", title: "Balinese Flow",
-    desc: "Long flowing strokes, skin rolling, and gentle stretches rooted in Balinese tradition — restoring circulation and inner stillness.",
+    desc: "Long flowing strokes, skin rolling, and gentle stretches rooted in Balinese tradition — restoring circulation and inner stillness. Hyderabad's most authentic Balinese massage experience.",
     duration: "90 min", price: "₹3,500", color: "#48CAE4", tag: "Balinese",
   },
   {
-    n: "03", title: "Deep Recovery",
-    desc: "Targeted deep-tissue work using ancient Himalayan stone tools to release chronic tension at its structural root.",
-    duration: "90 min", price: "₹3,500", color: "#B5179E", tag: "Recovery",
+    n: "03", title: "Deep Tissue Massage",
+    desc: "Targeted deep-tissue work to release chronic tension at its structural root. Recommended for back pain, muscle recovery, and long-term postural relief — Hyderabad's premier deep tissue therapy.",
+    duration: "90 min", price: "₹3,500", color: "#B5179E", tag: "Deep Tissue",
   },
   {
-    n: "04", title: "Soothing Swedish",
-    desc: "Classic effleurage and petrissage strokes retuned for modern nervous systems — the gold standard of total body relaxation.",
+    n: "04", title: "Swedish Body Massage",
+    desc: "Classic effleurage and petrissage strokes retuned for modern nervous systems — the gold standard of total body relaxation. Our most popular massage in Jubilee Hills.",
     duration: "75 min", price: "₹2,700", color: "#FFB347", tag: "Swedish",
   },
   {
-    n: "05", title: "Thai Balance",
-    desc: "Assisted yoga postures and rhythmic acupressure along Sen energy lines — restoring flow, flexibility, and vital force.",
+    n: "05", title: "Thai Balance Massage",
+    desc: "Assisted yoga postures and rhythmic acupressure along Sen energy lines — restoring flow, flexibility, and vital force. Authentic Thai massage by certified practitioners in Hyderabad.",
     duration: "90 min", price: "₹3,500", color: "#6C63FF", tag: "Thai",
   },
   {
-    n: "06", title: "Quiet Tantra",
-    desc: "A meditative body ritual that dissolves the boundary between sensation and silence — leaving you profoundly centred.",
-    duration: "120 min", price: "₹3,100", color: "#D4AF37", tag: "Tantra",
+    n: "06", title: "Couple Spa Ritual",
+    desc: "A shared sanctuary experience for two in a private suite — synchronised treatments, aromatic bath rituals, and post-session relaxation. The most sought-after couple spa in Jubilee Hills, Hyderabad.",
+    duration: "90 min", price: "₹3,100 pp", color: "#D4AF37", tag: "Couple",
   },
 ];
 
@@ -243,13 +243,13 @@ export default function Experiences() {
               fontWeight: 300, lineHeight: 1.05,
             }}
           >
-            Rituals of{" "}
+            Luxury Spa Treatments{" "}
             <em className="not-italic" style={{
               background: "linear-gradient(135deg,#FFB347,#FFD93D)",
               WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text",
             }}>
-              Extraordinary
-            </em>{" "}Restoration
+              in Hyderabad
+            </em>
           </motion.h2>
         </div>
 
